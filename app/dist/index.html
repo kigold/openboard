@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+  <title>OpenBoard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Sidebar -->
+    <aside id="sidebar">
+      <div class="sidebar-header">
+        <h1>OpenBoard</h1>
+        <button id="btn-new-project" class="glass-btn" title="New Project">+</button>
+      </div>
+      <div id="project-list"></div>
+      <div class="sidebar-footer">
+        <button id="btn-open-store" class="glass-btn" title="Open Data Folder">Open Data</button>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main id="main">
+      <div id="empty-state">
+        <p>Select a project or create a new one</p>
+      </div>
+      <div id="board" style="display:none">
+        <div id="board-header">
+          <h2 id="project-title"></h2>
+          <div id="board-actions">
+            <button id="btn-new-task" class="glass-btn" title="New Task (+)">+</button>
+          </div>
+        </div>
+        <div id="board-lanes"></div>
+      </div>
+    </main>
+
+    <!-- Task detail panel -->
+    <aside id="detail-panel" style="display:none">
+      <div class="detail-header">
+        <h3 id="detail-title"></h3>
+        <button id="btn-close-detail" class="glass-btn" title="Close">✕</button>
+      </div>
+      <div id="detail-body">
+        <div class="detail-field">
+          <label>Status</label>
+          <select id="detail-status"></select>
+        </div>
+        <div class="detail-field">
+          <label>Priority</label>
+          <select id="detail-priority">
+            <option value="none">None</option>
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+            <option value="urgent">Urgent</option>
+          </select>
+        </div>
+        <div class="detail-field">
+          <label>Due Date</label>
+          <input type="date" id="detail-due" />
+        </div>
+        <div class="detail-field">
+          <label>Type</label>
+          <select id="detail-type">
+            <option value="task">Task</option>
+            <option value="bug">Bug</option>
+            <option value="feature">Feature</option>
+            <option value="improvement">Improvement</option>
+          </select>
+        </div>
+        <div class="detail-field">
+          <label>Notes</label>
+          <textarea id="detail-notes" rows="8"></textarea>
+        </div>
+        <div class="detail-field" id="detail-history">
+          <label>History</label>
+          <div id="history-list"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- New project modal -->
+    <div id="modal-new-project" class="modal" style="display:none">
+      <div class="modal-content">
+        <h2>New Project</h2>
+        <div class="form-field">
+          <label>Name</label>
+          <input type="text" id="new-project-name" placeholder="Project name" autofocus />
+        </div>
+        <div class="modal-actions">
+          <button id="btn-create-project" class="primary-btn">Create</button>
+          <button id="btn-cancel-project" class="glass-btn">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- New task modal -->
+    <div id="modal-new-task" class="modal" style="display:none">
+      <div class="modal-content">
+        <h2>New Task</h2>
+        <div class="form-field">
+          <label>Title</label>
+          <input type="text" id="new-task-title" placeholder="Task title" autofocus />
+        </div>
+        <div class="modal-actions">
+          <button id="btn-create-task" class="primary-btn">Create</button>
+          <button id="btn-cancel-task" class="glass-btn">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -300,7 +300,7 @@ pub(crate) fn normalized_key(value: &str) -> Result<String, CoreError> {
 }
 
 impl TaskStatus {
-    pub(crate) fn as_str(self) -> &'static str {
+    pub fn as_str(self) -> &'static str {
         match self {
             Self::Backlog => "backlog",
             Self::Todo => "todo",
@@ -309,7 +309,7 @@ impl TaskStatus {
         }
     }
 
-    pub(crate) fn parse(value: &str) -> Option<Self> {
+    pub fn parse(value: &str) -> Option<Self> {
         match value {
             "backlog" => Some(Self::Backlog),
             "todo" => Some(Self::Todo),
@@ -345,7 +345,7 @@ impl TaskItem {
 
 impl Priority {
     /// How the history shows it.
-    pub(crate) fn display(self) -> &'static str {
+    pub fn display(self) -> &'static str {
         match self {
             Self::NoPriority => "No priority",
             Self::Low => "Low",
@@ -355,7 +355,7 @@ impl Priority {
         }
     }
 
-    pub(crate) fn as_str(self) -> &'static str {
+    pub fn as_str(self) -> &'static str {
         match self {
             Self::NoPriority => "none",
             Self::Low => "low",
@@ -365,7 +365,7 @@ impl Priority {
         }
     }
 
-    pub(crate) fn parse(value: &str) -> Option<Self> {
+    pub fn parse(value: &str) -> Option<Self> {
         match value {
             "none" => Some(Self::NoPriority),
             "low" => Some(Self::Low),
@@ -404,7 +404,7 @@ impl FromSql for Priority {
 }
 
 impl TaskKind {
-    pub(crate) fn display(self) -> &'static str {
+    pub fn display(self) -> &'static str {
         match self {
             Self::Task => "Task",
             Self::Bug => "Bug",
@@ -413,7 +413,7 @@ impl TaskKind {
         }
     }
 
-    pub(crate) fn as_str(self) -> &'static str {
+    pub fn as_str(self) -> &'static str {
         match self {
             Self::Task => "task",
             Self::Bug => "bug",
@@ -422,7 +422,7 @@ impl TaskKind {
         }
     }
 
-    pub(crate) fn parse(value: &str) -> Option<Self> {
+    pub fn parse(value: &str) -> Option<Self> {
         match value {
             "task" => Some(Self::Task),
             "bug" => Some(Self::Bug),
