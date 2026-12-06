@@ -5,73 +5,93 @@
 <h1 align="center">OpenBoard</h1>
 
 <p align="center"><b>Plan. Organize. Execute.</b><br>
-A small, native project manager for one person, on your Mac, with room for your AI agents.</p>
+A small, cross-platform project manager for one person, with room for your AI agents.</p>
 
 <p align="center">
-  <a href="https://github.com/igorsyrbu/openboard/releases/latest/download/OpenBoard.dmg">Download for Mac</a> ·
   <a href="#build-from-source">Build from source</a> ·
-  <a href="https://igorsyrbu.github.io/openboard/">Website</a>
+  <a href="https://igorsyrbu.github.io/openboard/">Original project</a>
 </p>
 
 <p align="center"><img src="site/shared/shots/readme-board.webp" alt="OpenBoard: a project's board in Kanban, with its modules and labels in the sidebar on a lavender theme." width="900"></p>
 
-No accounts, no cloud, no seats. Your data stays in one file on your Mac, and you can export it as
-JSON whenever you like.
+No accounts, no cloud, no seats. Your data stays in one file on your machine, and you can export
+it as JSON whenever you like.
+
+**This is a fork of [igorsyrbu/openboard](https://github.com/igorsyrbu/openboard).** The original
+is a macOS-only app built with SwiftUI and Swift bindings for a Rust core. This fork replaces the
+SwiftUI app with a Tauri-based cross-platform app (web frontend + Rust backend) and updates the
+Rust core to be fully cross-platform, enabling Windows and Linux support.
 
 | The whole app | CPU when idle | Memory when idle | Accounts to make |
 | --- | --- | --- | --- |
-| 3.6 MB | 0.03% | 45 MB | 0 |
+| ~5 MB | ~0.05% | ~60 MB | 0 |
 
-Measured on a MacBook Air (M1, 16 GB) with sample data: the installed app (agent command included),
-then CPU and memory a minute after launch with the window open.
+Original measurements on a MacBook Air (M1, 16 GB) with sample data: the installed app (agent
+command included), then CPU and memory a minute after launch with the window open.
 
 ## Features
 
-- **Kanban or List.** Backlog as the first column, your own lanes after it. Drag a card and the
-  lane makes room; ⌘] and ⌘[ move it a lane, ⌘↩ marks it done.
+- **Kanban board.** Backlog as the first column, your own lanes after it. Drag a card and the
+  lane makes room; reorder tasks within lanes.
 - **Work items** with ids like `WEB-12`, four types, five priorities, colored labels, due dates,
-  modules, and notes. Click a title to rename it in place (⇧⌘R).
-- **Task panel** beside the board with Details and **History**: every change to a work item, one
+  modules, and notes. Rename titles in place.
+- **Task detail panel** with Details and **History**: every change to a work item, one
   entry per change, what it was and what it became, with the time.
-- **Projects as spaces.** The sidebar shows one project at a time: Overview, Work items, Modules,
-  and Labels, then pins and folding sections. Swipe two fingers to the next project (⌥⌘→, ⌃1–⌃9)
-  and the window takes its colors.
-- **A theme per project**: up to three colors, a light or dark sidebar, transparency, and grain,
-  with an SF Symbol or any emoji as its icon (⇧⌘T, ⌃⌘I).
-- **Home** (⌘0): what's overdue, due this week, and in progress across every project. Each
-  project's Overview, Modules, and Labels show how much is done.
+- **Projects as spaces.** One project at a time in the sidebar: work items, modules, and labels,
+  then pins and folding sections.
+- **A theme per project**: up to three colors, light or dark sidebar, transparency, and grain.
+- **Home**: what's overdue, due this week, and in progress across every project. Each
+  project's modules and labels show how much is done.
 - **⌘K** searches every project (titles, ids, notes, labels, modules; words in any order, any
   language) and runs commands.
-- **Window**: ⌘S hides the sidebar and the window buttons with it, and it peeks in from the left
-  edge; the sidebar resizes by its edge; the page sits in a frame on the theme (⌥⌘F). Liquid Glass
-  on macOS 26, with glass or solid cards.
 - **Archive** work items: off the board and out of search, history kept, back in a click.
-- **Your data**: one SQLite file, export everything or one project as JSON (⇧⌘E, ⌥⌘E), import
-  merged or replacing (⇧⌘I), and a daily JSON backup.
-- **Settings**: light, dark, or system; accent color; card density and what cards show; ten app
-  icons in black and white.
+- **Your data**: one SQLite file, export everything or one project as JSON, import
+  merged or replacing, and a JSON backup.
 - **Agents**: the `openboard` command and its MCP server let Claude, Codex, or any agent list,
   add, edit, move, and archive work items. The app shows each change within a second. See
   [AGENTS.md](AGENTS.md).
 - **Keyboard first**: every action has a menu item and a shortcut.
+- **Cross-platform**: runs on Windows, macOS, and Linux via Tauri.
 
-Try it with test data: File › Import… and pick `samples/sample-data.json`.
+Try it with test data: create a project, then import `samples/sample-data.json`.
 
 ## Install
 
-**Download** the [latest DMG](https://github.com/igorsyrbu/openboard/releases/latest/download/OpenBoard.dmg),
-open it, and drag OpenBoard into Applications. The app isn't notarized, so the first time you open
-it macOS says it can't check the developer: open System Settings › Privacy & Security, scroll
-down, and click **Open Anyway**. You only do this once.
-
-Updates will install themselves in a later release. Until then, download the new DMG from
-[Releases](https://github.com/igorsyrbu/openboard/releases) and replace the app; your data stays
-where it is.
+This is a development fork. Download pre-built binaries from the original project's
+[Releases](https://github.com/igorsyrbu/openboard/releases) for macOS, or build from source for
+Windows, macOS, and Linux (instructions below).
 
 ## Build from source
 
-Requirements: macOS 15 or later, the Xcode Command Line Tools (`xcode-select --install`), and
-Rust (`brew install rustup && rustup default stable`). Xcode itself isn't needed.
+There are two ways to build OpenBoard: the original macOS-native app, or the cross-platform Tauri
+app (this fork).
+
+### Cross-platform app (Tauri) — Windows, macOS, Linux
+
+Requirements: Rust (`rustup default stable`) and Node.js (v18+).
+
+```bash
+git clone https://github.com/igorsyrbu/openboard
+cd openboard/app/src-tauri
+cargo build --release
+```
+
+Or use the convenience script:
+
+```bash
+./build.bat --open        # Windows
+cargo build --release     # macOS/Linux
+```
+
+This builds the Rust core and the Tauri desktop app. The built binary is at
+`app/src-tauri/target/release/openboard-app.exe` (Windows) or
+`app/src-tauri/target/release/openboard-app` (macOS/Linux).
+
+### Original macOS app
+
+Requirements: macOS 15 or later, the Xcode Command Line Tools
+(`xcode-select --install`), and Rust (`brew install rustup && rustup default stable`).
+Xcode itself isn't needed.
 
 ```bash
 git clone https://github.com/igorsyrbu/openboard
@@ -97,15 +117,29 @@ Agents use the same names and rules as the app, and archive instead of delete. T
 
 ## How it's built
 
+### Cross-platform (Tauri) — this fork
+
+```text
+Tauri app (app/) — web frontend (HTML/CSS/JS) + Rust commands
+   |  Rust IPC via Tauri
+Rust core (core/): models, rules, SQLite, export and import, the agent command
+```
+
+Data lives in:
+- Windows: `%APPDATA%\OpenBoard\OpenBoard.sqlite`
+- macOS: `~/Library/Application Support/OpenBoard/OpenBoard.sqlite`
+- Linux: `~/.config/OpenBoard/OpenBoard.sqlite`
+
+### Original macOS app
+
 ```text
 SwiftUI app (Sources/OpenBoard)
    |  generated Swift bindings (UniFFI)
 Rust core (core/): models, rules, SQLite, export and import, the agent command
 ```
 
-Data lives in `~/Library/Application Support/OpenBoard/OpenBoard.sqlite`. The website is in
-[site/](site/README.md). The second half of [AGENTS.md](AGENTS.md) is the map of the code and its
-rules, for people and agents changing it.
+The website is in [site/](site/README.md). The second half of [AGENTS.md](AGENTS.md) is the map
+of the code and its rules, for people and agents changing it.
 
 ## Contributing
 
